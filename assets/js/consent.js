@@ -53,6 +53,7 @@
     currentPreference = value;
     storePreference(value);
     window.gtag('consent', 'update', buildConsentState(value));
+    window.dispatchEvent(new CustomEvent('sincro:consent', { detail: { value } }));
     removeBanner();
   }
 
@@ -86,7 +87,7 @@
 
     const description = document.createElement('p');
     description.className = 'consent-banner__description';
-    description.append('Utilizamos tecnologías de Google para medir el rendimiento de nuestras campañas. Puedes aceptar o rechazar su uso. Consulta nuestra ');
+    description.append('Utilizamos tecnologías de Google y Meta para medir el rendimiento de nuestras campañas. Puedes aceptar o rechazar su uso. Consulta nuestra ');
 
     const privacyLink = document.createElement('a');
     privacyLink.href = 'privacidad.html';
