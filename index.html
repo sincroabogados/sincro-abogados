@@ -49,6 +49,19 @@
 
   <!-- Estilos propios (barra de scroll personalizada) -->
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    /* Tarjeta «Fraudes bancarios»: enlaza a la página de campaña y se oscurece al pasar el cursor */
+    .fraud-card { display: flex; text-decoration: none; cursor: pointer; transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease; }
+    .fraud-card h3, .fraud-card p, .fraud-card strong { transition: color .3s ease; }
+    .fraud-card__cta { margin-top: 1.25rem; font-size: .8rem; font-weight: 600; color: #751318; transition: color .3s ease; }
+    .fraud-card:hover, .fraud-card:focus-visible { background-color: #21324d; border-color: #21324d; }
+    .fraud-card:hover h3, .fraud-card:focus-visible h3,
+    .fraud-card:hover p, .fraud-card:focus-visible p,
+    .fraud-card:hover strong, .fraud-card:focus-visible strong,
+    .fraud-card:hover .fraud-card__cta, .fraud-card:focus-visible .fraud-card__cta { color: #fff; }
+    .fraud-card:focus-visible { outline: 3px solid #751318; outline-offset: 3px; }
+    .fraud-card img { border-radius: .9rem; }
+  </style>
 </head>
 
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
@@ -177,8 +190,8 @@
       </div>
 
       <!-- Card 2: Fraudes Bancarios -->
-      <div
-        class="bg-white rounded-xl border border-slate-200 p-8 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center">
+      <a href="/me-demando-el-banco/"
+        class="fraud-card bg-white rounded-xl border border-slate-200 p-8 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center">
         <div class="w-32 h-32 mb-6 flex items-center justify-center">
           <img src="assets/img/fraudes.webp" alt="Defensa ante Fraudes Bancarios" width="128" height="128"
             loading="lazy" decoding="async" class="max-w-full max-h-full object-contain" />
@@ -197,7 +210,9 @@
           simples reclamos ante atención al cliente; activamos acciones legales orientadas a que las entidades
           financieras respondan de forma efectiva por fallos en sus barreras de seguridad.
         </p>
-      </div>
+
+        <span class="fraud-card__cta">¿Te demandó tu banco? Conoce cómo podemos ayudarte &rarr;</span>
+      </a>
 
       <!-- Card 3: Sociedades -->
       <div
